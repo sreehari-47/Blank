@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#2563eb">
+    <title>FixNear — Contact</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="splash" id="splash" role="status" aria-label="Loading FixNear">
+      <div class="splash-content">
+        <div class="splash-mark" aria-hidden="true">⌂</div>
+        <div class="splash-name">Fix<em>Near</em></div>
+        <p class="splash-tagline">Home services, made easy</p>
+        <div class="splash-loader" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="top">
+      <div class="wrap">
+        <span>Neighborhood home care <b>✦</b> Trusted people. Clear quotes.</span>
+        <span>Here to help, <b>7 days a week</b></span>
+      </div>
+    </div>
+    <header>
+      <div class="wrap nav">
+        <a href="index.html" class="brand"><span class="mark">⌂</span>Fix<em>Near</em></a>
+        <button class="menu" onclick="menuToggle()" aria-label="Open menu">☰</button>
+        <nav class="links" id="links">
+          <a href="index.html" onclick="menuClose()">Home</a>
+          <a href="services.html" onclick="menuClose()">Services</a>
+          <a href="technicians.html" onclick="menuClose()">Technicians</a>
+          <a href="how.html" onclick="menuClose()">How it works</a>
+          <a href="#" onclick="requests();menuClose();return false">My requests</a>
+          <a href="plans.html" onclick="menuClose()">Care plans</a>
+          <a href="contact.html" onclick="menuClose()">Contact</a>
+        </nav>
+        <div class="actions" id="navActions"></div>
+      </div>
+    </header>
+    <main>
+      <section id="contact" class="section">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <span class="eyebrow">We’re easy to reach</span>
+              <h2>Here when you need us.</h2>
+            </div>
+            <p>Questions about a booking or need help choosing a service? Leave us a note.</p>
+          </div>
+          <div class="contact">
+            <div class="contactInfo">
+              <div class="contactItem">☎️ &nbsp; <b>1800 123 4567<small>Daily, 8am–8pm</small></b></div>
+              <div class="contactItem">💬 &nbsp; <b>Chat with support<small>Quick answers, any time</small></b></div>
+              <div class="contactItem">✉️ &nbsp; <b>hello@fixnear.example<small>We’re happy to help</small></b></div>
+            </div>
+            <form class="formgrid" onsubmit="submitContact(event)">
+              <div class="field"><label>Your name</label><input required placeholder="Name"></div>
+              <div class="field"><label>Phone</label><input required placeholder="Mobile number"></div>
+              <div class="field full"><label>Service needed</label><select id="contactService"></select></div>
+              <div class="field full"><label>Message</label><textarea required placeholder="How can we help?"></textarea></div>
+              <button class="btn primary" type="submit">Send message →</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <div class="footgrid">
+          <div>
+            <div class="brand"><span class="mark">⌂</span>Fix<em>Near</em></div>
+            <p>Thoughtful home services from people in your neighborhood. Good help, close by.</p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <a href="services.html">Services</a>
+            <a href="technicians.html">Technicians</a>
+            <a href="how.html">How it works</a>
+          </div>
+          <div>
+            <h4>Your FixNear</h4>
+            <a href="#" onclick="requests();return false">My requests</a>
+            <a href="#" onclick="auth('provider');return false">Provider sign in</a>
+            <a href="#" onclick="auth('admin');return false">Admin sign in</a>
+          </div>
+          <div>
+            <h4>Care team</h4>
+            <p>1800 123 4567<br>hello@fixnear.example<br>Daily, 8am–8pm</p>
+          </div>
+        </div>
+        <div class="footend">
+          <span>© 2026 FixNear · Home care, made easy.</span>
+          <span>Designed for homes, built around trust.</span>
+        </div>
+      </div>
+    </footer>
+    <div id="authModal" class="backdrop" onclick="backdrop(event,'authModal')">
+      <div class="modal">
+        <div class="mhead">
+          <h2 id="authTitle">Welcome to FixNear</h2>
+          <button class="close" onclick="closeModal('authModal')">×</button>
+        </div>
+        <div id="authBody" class="mbody"></div>
+      </div>
+    </div>
+    <div id="bookModal" class="backdrop" onclick="backdrop(event,'bookModal')">
+      <div class="modal">
+        <div class="mhead">
+          <h2 id="bookModalTitle">Tell us what needs fixing</h2>
+          <button class="close" onclick="closeModal('bookModal')">×</button>
+        </div>
+        <div class="mbody">
+          <div id="selectedProBanner"></div>
+          <form id="bookingForm" onsubmit="submitBooking(event)">
+            <div class="formgrid">
+              <div class="field"><label>Service *</label><select id="bService" required></select></div>
+              <div class="field">
+                <label>City *</label>
+                <select id="bCity">
+                  <option>Kochi</option>
+                  <option>Thiruvananthapuram</option>
+                  <option>Kozhikode</option>
+                  <option>Thrissur</option>
+                  <option>Kollam</option>
+                  <option>Kottayam</option>
+                </select>
+              </div>
+              <div class="field"><label>Preferred date *</label><input id="bDate" type="date" required></div>
+              <div class="field">
+                <label>Preferred time *</label>
+                <select id="bTime" required>
+                  <option value="">Choose a time</option>
+                  <option>9–11 AM</option>
+                  <option>11 AM–1 PM</option>
+                  <option>1–3 PM</option>
+                  <option>3–5 PM</option>
+                  <option>5–7 PM</option>
+                </select>
+              </div>
+              <div class="field full"><label>Service address *</label><input id="bAddress" required placeholder="House number, street, area"></div>
+              <div class="field full"><label>Describe the issue *</label><textarea id="bProblem" required placeholder="Tell the technician what happened"></textarea></div>
+              <div class="field full"><label>Add a photo (optional)</label><input id="bPhoto" type="file" accept="image/*"></div>
+              <div class="field full"><label>Extra notes</label><input id="bNotes" placeholder="Gate code, contact preference, etc."></div>
+            </div>
+            <button class="btn primary" style="width:100%">Send service request →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="reqModal" class="backdrop" onclick="backdrop(event,'reqModal')">
+      <div class="modal wide">
+        <div class="mhead">
+          <h2 id="reqTitle">My FixNear requests</h2>
+          <button class="close" onclick="closeModal('reqModal')">×</button>
+        </div>
+        <div id="reqBody" class="mbody"></div>
+      </div>
+    </div>
+    <div id="dashModal" class="backdrop" onclick="backdrop(event,'dashModal')">
+      <div class="modal wide">
+        <div class="mhead">
+          <h2 id="dashTitle">Dashboard</h2>
+          <button class="close" onclick="closeModal('dashModal')">×</button>
+        </div>
+        <div id="dashBody" class="mbody"></div>
+      </div>
+    </div>
+    <div id="profileModal" class="backdrop" onclick="backdrop(event,'profileModal')">
+      <div class="modal">
+        <div class="mhead">
+          <h2>Technician profile</h2>
+          <button class="close" onclick="closeModal('profileModal')">×</button>
+        </div>
+        <div id="profileBody" class="mbody"></div>
+      </div>
+    </div>
+    <button class="chatfab" onclick="chatToggle()" aria-label="Open support chat">💬</button>
+    <div class="chatbox" id="chatbox" role="dialog" aria-label="FixNear support">
+      <div class="chathead"><b>FixNear care team</b><button class="close" onclick="chatToggle()">×</button></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+      <div class="quick">
+        <button onclick="ask('How many workers are available?')">Worker count</button>
+        <button onclick="ask('Show available workers & timings')">Worker timings</button>
+        <button onclick="ask('How do I book?')">Booking</button>
+        <button onclick="ask('Check my request status')">Status</button>
+      </div>
+      <div class="chatinput"><input id="chatInput" placeholder="Ask about workers, timings, booking…" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn primary sm" onclick="sendChat()">Send</button></div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
